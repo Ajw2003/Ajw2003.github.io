@@ -1,0 +1,239 @@
+/* Rock Skipping additions on top of the DropMotion site's stylesheet, so the two sites read as one family. */
+.eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* The lake picker in the opening scene */
+.lake-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  max-width: 34rem;
+}
+.chip {
+  font: inherit;
+  font-size: 0.88rem;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: rgba(7, 17, 31, 0.62);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--link);
+}
+.chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+/* The still background shown before WebGL starts, or without it, follows the picked lake. */
+.hero[data-lake='kluane'] { background: linear-gradient(#041018, #103f3c 45%, #38d08f 62%, #0d3b33 63%, #06221e); }
+.hero[data-lake='lake-annette'] { background: linear-gradient(#4f86c9, #9cc0e3 45%, #e4edf2 62%, #4f9ba0 63%, #2b6f77); }
+.hero[data-lake='lake-louise'] { background: linear-gradient(#2f73cc, #86b6e8 45%, #dcedf3 62%, #3ccbc2 63%, #169a98); }
+.hero[data-lake='tofino'] { background: linear-gradient(#35214d, #cf5a6c 45%, #ffb25a 62%, #8a4a4c 63%, #45263a); }
+.hero[data-lake='upper-arrow-lake'] { background: linear-gradient(#020815, #0b2452 45%, #3b7bc4 62%, #0a2349 63%, #04112a); }
+
+/* How a match plays */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3rem;
+  color: var(--muted);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+.steps b {
+  color: var(--text);
+  display: block;
+}
+
+/* The six lakes */
+.lakes {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.lakes figcaption b {
+  display: block;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.small-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 1.2rem;
+}
+
+/* The six stones */
+.wide {
+  margin-top: 2rem;
+}
+.stones {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem;
+}
+.stones li {
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+.stones b {
+  display: block;
+  font-size: 1.1rem;
+}
+.stones span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.objects {
+  margin-top: 3rem;
+  align-items: center;
+}
+.objects h3 {
+  font-size: 1.4rem;
+}
+.facts.three {
+  row-gap: 1.6rem;
+}
+
+/* The certificate timeline */
+.cert {
+  margin-top: 2rem;
+}
+.cert-bar {
+  display: flex;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.cert-bar span {
+  padding: 0.9rem 1rem;
+}
+.cert-off {
+  background: #1a3b5c;
+  color: var(--text);
+}
+.cert-renew {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.cert-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+.cert-scale span:nth-child(2) {
+  margin-left: 33%;
+}
+.plain {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+.dropmotion {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--link);
+  background: linear-gradient(120deg, #0f2440, var(--surface));
+}
+.dropmotion > div {
+  max-width: 60ch;
+}
+.dropmotion p {
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 860px) {
+  .lakes,
+  .stones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lake-picker {
+    justify-content: flex-start;
+  }
+  .cert-bar {
+    flex-direction: column;
+  }
+  .cert-bar span {
+    width: auto !important;
+  }
+  .cert-scale {
+    display: none;
+  }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .lakes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Extra shots under the game steps */
+.shots {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.shots figcaption {
+  margin-top: 0.5rem;
+}
+@media (max-width: 720px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}

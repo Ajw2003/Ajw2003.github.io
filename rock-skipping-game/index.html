@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rock Skipping: a party game played with your phone</title>
+    <meta name="claude:search" content="The website for Rock Skipping, a couch party game where up to eight players skip stones across Canadian lakes using their phones as motion controllers. Visitors can skip a stone across an animated 3D lake in the browser, browse the six lakes and six stones, and read how the phone controls work offline with no app. Dark game landing page with screenshots, a gameplay clip and a link to DropMotion." />
+    <meta
+      name="description"
+      content="Rock Skipping is a party game for up to 8 players. Phones become motion controllers with no app and no internet. Skip stones across six Canadian lakes."
+    />
+    <meta property="og:title" content="Rock Skipping: a party game played with your phone" />
+    <meta property="og:description" content="Up to 8 players skip stones across six Canadian lakes, with their phones as motion controllers. No app, no internet needed." />
+    <meta property="og:image" content="media/lake-tofino.jpg" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="rock.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top">Rock Skipping</a>
+      <nav aria-label="Sections">
+        <a href="#game">The game</a>
+        <a href="#lakes">Lakes</a>
+        <a href="#stones">Stones</a>
+        <a href="#tech">The technology</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="top" class="hero">
+        <canvas id="hero-canvas" aria-label="A lake in 3D. A stone skips across the water along the line you aim."></canvas>
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">A party game for the living room</p>
+          <h1>Skip stones with the phone in your pocket.</h1>
+          <p class="lead">
+            Up to 8 players take turns throwing stones across six Canadian lakes. Every phone is a motion controller.
+            No app to install, and no internet needed.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="mailto:ajw03games@gmail.com?subject=Rock%20Skipping">Ask about Rock Skipping</a>
+            <a class="button ghost" href="#game">Watch a throw</a>
+          </div>
+        </div>
+        <div class="hero-play">
+          <div class="lake-picker" role="group" aria-label="Pick a lake">
+            <button type="button" class="chip is-on" data-lake="georgian-bay" aria-pressed="true">Georgian Bay</button>
+            <button type="button" class="chip" data-lake="kluane" aria-pressed="false">Kluane</button>
+            <button type="button" class="chip" data-lake="lake-annette" aria-pressed="false">Lake Annette</button>
+            <button type="button" class="chip" data-lake="lake-louise" aria-pressed="false">Lake Louise</button>
+            <button type="button" class="chip" data-lake="tofino" aria-pressed="false">Tofino</button>
+            <button type="button" class="chip" data-lake="upper-arrow-lake" aria-pressed="false">Upper Arrow</button>
+          </div>
+          <p id="hero-hint" class="hint">Move to aim. Click the lake to throw.</p>
+          <div class="hero-buttons">
+            <button id="tilt-button" class="button ghost small" type="button" hidden>Use my phone's tilt</button>
+            <button id="throw-button" class="button primary small" type="button">Throw</button>
+          </div>
+          <p class="score" aria-live="polite">
+            <span><b id="skip-count">0</b> skips</span>
+            <span><b id="skip-distance">0</b> m</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="numbers" aria-label="Rock Skipping in four numbers">
+        <div><b>8</b><span>players at once</span></div>
+        <div><b>6</b><span>lakes across Canada</span></div>
+        <div><b>6</b><span>stones to choose from</span></div>
+        <div><b>0</b><span>apps to install</span></div>
+      </section>
+
+      <section id="game" class="band dark">
+        <div class="wrap">
+          <p class="eyebrow">The game</p>
+          <h2>Pick a stone, swing your phone, count the skips.</h2>
+          <div class="split">
+            <figure>
+              <video
+                src="media/throw-georgian-bay.mp4"
+                poster="media/throw-georgian-bay-poster.jpg"
+                controls
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="A stone skips across Georgian Bay at sunset while the skip count at the top of the TV climbs to 25, then the round result shows 383.3 metres."
+              ></video>
+              <figcaption>A throw at Georgian Bay, recorded in the game: 25 skips and 383.3 metres.</figcaption>
+            </figure>
+            <ol class="steps">
+              <li><b>Join in seconds.</b> Scan one code on the TV to join the game's Wi-Fi and a second to open the controller. It is a web page, so there is nothing to download.</li>
+              <li><b>Choose a stone.</b> Point your phone at a stone on the TV and confirm. Pick your colour while you are there.</li>
+              <li><b>Throw it like a real stone.</b> Swing the phone. The speed, angle and spin of your swing decide how the stone flies and how long it keeps skipping.</li>
+              <li><b>Take turns.</b> The TV counts every skip, scores each throw and shows the standings at the end of the match.</li>
+            </ol>
+          </div>
+          <ul class="shots">
+            <li>
+              <figure>
+                <img src="media/loading-lake.jpg" width="1280" height="716" loading="lazy" alt="The Rock Skipping title over a sunset lake, with the words: please wait, building your lake." />
+                <figcaption>The lake builds while everyone joins.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="media/turn-georgian-bay.jpg" width="1280" height="718" loading="lazy" alt="A player's turn at Georgian Bay: the chosen stone rests in front of the camera, with the player's name and score at the top." />
+                <figcaption>A turn at Georgian Bay. The TV shows whose throw it is and their score.</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="lakes" class="band">
+        <div class="wrap">
+          <p class="eyebrow">Where you throw</p>
+          <h2>Six lakes, from the Pacific to Georgian Bay.</h2>
+          <p class="section-lead">Each lake has its own light and its own shoreline. The players vote on their phones for the next one.</p>
+          <ul class="lakes" id="lake-list"></ul>
+          <p class="small-note">All six pictures are captured from the game.</p>
+        </div>
+      </section>
+
+      <section id="stones" class="band dark">
+        <div class="wrap">
+          <p class="eyebrow">What you throw</p>
+          <h2>Six stones, and a drawer full of things that are not stones.</h2>
+          <figure class="wide">
+            <img
+              src="media/stones-shore.jpg"
+              width="1600"
+              height="896"
+              loading="lazy"
+              alt="Six stones laid out on a granite shore, each labelled with its name and a one-line description."
+            />
+            <figcaption>The stones as players see them while choosing. The join codes in the top corners are blurred because one holds a real Wi-Fi password.</figcaption>
+          </figure>
+          <ul class="stones" id="stone-list"></ul>
+          <div class="split objects">
+            <figure>
+              <img
+                src="media/main-menu.jpg"
+                width="1280"
+                height="719"
+                loading="lazy"
+                alt="The Rock Skipping main menu, split between Play Classic on a teal lake and Play Random Objects on a sunset lake."
+              />
+              <figcaption>Players pick Classic or Random Objects from the main menu.</figcaption>
+            </figure>
+            <div>
+              <h3>Random objects mode</h3>
+              <p class="section-lead">
+                Turn it on and the stones on the shore become six objects drawn from 22, from a shopping cart and a
+                hockey stick to a toilet and a Shiba Inu. Each one has its own way of hitting the water.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <p class="eyebrow">Built for a room full of people</p>
+          <h2>Tested where it counts: on real phones, at real parties.</h2>
+          <ul class="facts three">
+            <li><b>A full 5-player match</b> across iPhone and Android: scoring, turns, joining late and rejoining all worked.</li>
+            <li><b>Several generations</b> of iPhone, Samsung and Pixel phones have played it.</li>
+            <li><b>Two homes, one match.</b> Two PCs can share a match over Steam, each with its own phones. It has been played between two PCs.</li>
+            <li><b>A hard throw and a gentle throw</b> land differently, because the game reads the swing itself.</li>
+            <li><b>Built in Unity 6.</b> The game runs on a Windows PC and shows on the TV.</li>
+            <li><b>Music, sound and a score screen</b> are in the game today.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tech" class="how">
+        <div class="how-stage">
+          <canvas id="how-canvas" aria-label="A phone, a PC and a TV in a row. Dots travel from the phone to the PC to the TV, with no server in between."></canvas>
+          <div class="how-heading">
+            <p class="eyebrow">The technology: DropMotion</p>
+            <h2>Phones talk straight to the PC. No internet in between.</h2>
+          </div>
+          <ol class="how-cards">
+            <li class="how-card is-active">
+              <h3>No internet in the room</h3>
+              <p>Phone controllers usually send every movement through a server on the internet. Here the PC makes its own Wi-Fi network and the phones join it, so the game plays in a cabin or a basement with no internet at all.</p>
+            </li>
+            <li class="how-card">
+              <h3>No app to download</h3>
+              <p>One QR code joins the Wi-Fi and a second opens the controller in the phone's browser. iPhone and Android, nothing to install.</p>
+            </li>
+            <li class="how-card">
+              <h3>Up to 8 phones at once</h3>
+              <p>A small program beside the game serves the controller page and reads motion, aim and buttons from up to 8 phones.</p>
+            </li>
+            <li class="how-card">
+              <h3>Weeks to months between check-ins</h3>
+              <p>Browsers only share motion with a secure page, and that needs a certificate. The PC keeps a copy, so it only needs internet once in a while to pick up the next one.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <p class="eyebrow">What it takes to keep running</p>
+          <h2>One certificate every few months. That is the upkeep.</h2>
+          <p class="section-lead">
+            Each certificate lasts about 90 days. A free GitHub workflow renews it on its own, and the PC picks up the new
+            one the next time the game starts with internet. Between those starts, it runs offline.
+          </p>
+          <div class="cert" aria-label="A 90-day certificate on a timeline">
+            <div class="cert-bar">
+              <span class="cert-off" style="width: 66.7%">Days 1 to 60: plays fully offline</span>
+              <span class="cert-renew" style="width: 33.3%">Last 30 days: still plays, and any start with internet picks up the next one</span>
+            </div>
+            <div class="cert-scale"><span>Day 0</span><span>Day 60</span><span>Day 90</span></div>
+          </div>
+          <div class="compare">
+            <div class="card accent-card">
+              <h3>What it needs</h3>
+              <ul class="ticks">
+                <li>A Windows PC that can run a Wi-Fi hotspot</li>
+                <li>A domain name, which the secure page needs</li>
+                <li>A free GitHub repository, which renews the certificate for that name</li>
+                <li>A certificate copy ships inside the game, so the very first start works offline too</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Good to know</h3>
+              <ul class="plain">
+                <li>The first start on a PC asks once for Windows permission to set up the hotspot.</li>
+                <li>Phones join the PC's own Wi-Fi, so a phone on mobile data alone cannot join.</li>
+                <li>If the PC has internet, it can share it with the phones. That is optional.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="dropmotion">
+            <div>
+              <h3>Want this in your own game?</h3>
+              <p>
+                The controller technology inside Rock Skipping is called DropMotion, and it is offered to other games. Its
+                site has how it works, what it costs to run and where it stands.
+              </p>
+            </div>
+            <a class="button primary" href="https://ajw2003.github.io/dropmotion-Site/">Visit DropMotion</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="band dark">
+        <div class="wrap closing">
+          <h2>Interested in Rock Skipping?</h2>
+          <p class="section-lead">
+            Email <a href="mailto:ajw03games@gmail.com?subject=Rock%20Skipping">ajw03games@gmail.com</a> to talk about the
+            game.
+          </p>
+          <a class="button primary" href="mailto:ajw03games@gmail.com?subject=Rock%20Skipping">Ask about Rock Skipping</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Rock Skipping. Phone controls by <a href="https://ajw2003.github.io/dropmotion-Site/">DropMotion</a>. 3D drawn with
+        <a href="vendor/three-LICENSE.txt">three.js</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
