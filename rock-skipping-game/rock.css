@@ -237,3 +237,63 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones and narrow windows: the opening section stacks its words, an open stretch of lake
+   for the 3D phone, and the controls, so nothing sits on top of anything else. */
+.hero-stage {
+  display: none;
+}
+@media (max-width: 860px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 4.4rem 5vw 1.4rem;
+  }
+  .hero-shade {
+    background: linear-gradient(
+      rgba(7, 17, 31, 0.82),
+      rgba(7, 17, 31, 0.45) 45%,
+      rgba(7, 17, 31, 0) 58%,
+      rgba(7, 17, 31, 0) 66%,
+      rgba(7, 17, 31, 0.6)
+    );
+  }
+  .hero-copy,
+  .hero-play {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: auto;
+    z-index: 1;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .hero-copy .lead {
+    font-size: 1rem;
+    margin: 0.8rem 0 1.1rem;
+  }
+  .hero-stage {
+    display: block;
+    flex: 1 0 auto;
+    min-height: 28svh;
+    pointer-events: none;
+  }
+  .hero-play {
+    justify-items: start;
+    gap: 0.6rem;
+  }
+  .lake-picker {
+    gap: 0.35rem;
+  }
+  .chip {
+    font-size: 0.85rem;
+    min-height: 34px;
+    padding: 0.3rem 0.7rem;
+  }
+  .hint {
+    font-size: 0.85rem;
+  }
+}

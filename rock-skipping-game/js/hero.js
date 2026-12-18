@@ -140,7 +140,7 @@ function makeStars(random) {
 /**
  * Starts the opening scene.
  * @param {{canvas: HTMLCanvasElement, section: HTMLElement, skips: HTMLElement, distance: HTMLElement,
- *          throwButton: HTMLElement, tiltButton: HTMLElement, hint: HTMLElement}} elements
+ *          throwButton: HTMLElement, tiltButton: HTMLElement, hint: HTMLElement, stage?: HTMLElement}} elements
  */
 export function startHero(elements) {
   const { canvas, section } = elements;
@@ -345,6 +345,17 @@ export function startHero(elements) {
     // The view offset above moves everything right by 0.34 half-widths, the phone included.
     phoneAxes.position.set(wide ? halfWidth * (0.8 - 0.34) : halfWidth * 0.6, -halfHeight * (wide ? 0.12 : 0.3), -2.4);
     phoneAxes.scale.setScalar(wide ? 0.4 : 0.26);
+    // On a phone the page stacks the words, an open stretch of lake and the controls.
+    // The 3D phone sits in that open stretch, so it never covers the text or the buttons.
+    const stage = elements.stage;
+    if (!wide && stage && stage.offsetHeight > 0) {
+      const box = section.getBoundingClientRect();
+      const area = stage.getBoundingClientRect();
+      const middle = (area.top + area.height / 2 - box.top) / height;
+      const share = area.height / height;
+      phoneAxes.position.set(halfWidth * 0.55, halfHeight * (1 - 2 * middle), -2.4);
+      phoneAxes.scale.setScalar(Math.min(0.3, (share * 2 * halfHeight * 0.72) / 1.64));
+    }
   }
 
   let lastFrame = performance.now();
@@ -436,7 +447,11 @@ export function startHero(elements) {
   elements.tiltButton.addEventListener('click', enableTilt);
   // The tilt button is only offered where there is a tilt sensor to read: touch devices.
   elements.tiltButton.hidden = !(matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window);
+  // A touch screen has no mouse to aim with, so say what a tap does instead.
+  if (matchMedia('(pointer: coarse)').matches) elements.hint.textContent = 'Tap the lake or Throw to skip a stone.';
   addEventListener('resize', resize);
+  // The opening section grows with its text on a phone, so follow its size, not only the window's.
+  if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(section);
   new IntersectionObserver(([entry]) => {
     const wasVisible = visible;
     visible = entry.isIntersecting;

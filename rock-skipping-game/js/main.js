@@ -53,6 +53,7 @@ const hero = start('hero', () =>
     throwButton: byId('throw-button'),
     tiltButton: byId('tilt-button'),
     hint: byId('hero-hint'),
+    stage: document.querySelector('.hero-stage'),
   }),
 );
 start('how', () =>
