@@ -1,6 +1,6 @@
 /** Starts the two 3D scenes and fills the lake and stone lists. The words and pictures work without the scenes. */
-import { startHero } from './hero.js';
-import { startHow } from './how.js';
+import { startHero } from './hero.js?v=20261218b';
+import { startHow } from './how.js?v=20261218b';
 
 const byId = (id) => document.getElementById(id);
 

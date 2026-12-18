@@ -3,8 +3,8 @@
  * Scrolling moves the camera from one to the next; the cloud server fades out first.
  */
 import * as THREE from '../vendor/three.module.js';
-import { orientationToQuaternion, clamp } from './tilt.js';
-import { makePhone, phoneScreenTexture, makeLabel } from './models.js';
+import { orientationToQuaternion, clamp } from './tilt.js?v=20261218b';
+import { makePhone, phoneScreenTexture, makeLabel } from './models.js?v=20261218b';
 
 const PHONE_X = -5.5;
 const PC_X = 0;

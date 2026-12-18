@@ -5,9 +5,9 @@
  * water and shore in the colours of one of the game's six lakes.
  */
 import * as THREE from '../vendor/three.module.js';
-import { orientationToQuaternion, requestMotionPermission, clamp, normalize01 } from './tilt.js';
-import { skipPath } from './skip-path.js';
-import { makePhone, phoneScreenTexture, seededRandom } from './models.js';
+import { orientationToQuaternion, requestMotionPermission, clamp, normalize01 } from './tilt.js?v=20261218b';
+import { skipPath } from './skip-path.js?v=20261218b';
+import { makePhone, phoneScreenTexture, seededRandom } from './models.js?v=20261218b';
 
 const ACCENT = '#ffb347';
 const SUN_DIRECTION = new THREE.Vector3(0.42, 0.075, -1).normalize();
