@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Skipping - phone link check</title>
+<style>
+  body { font: 20px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; background: #10202b; color: #eef4f7; }
+  #state { font-size: 26px; font-weight: 700; }
+  canvas { background: #fff; image-rendering: pixelated; width: min(80vw, 70vh); }
+  pre { white-space: pre-wrap; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Phone link check</h1>
+<div id="state">Starting…</div>
+<div id="stats"></div>
+<canvas id="qr" hidden></canvas>
+<pre id="log"></pre>
+<script>
+// Two uses of one page: "#tv=<address>" shows a QR code on the PC, "#a=...&p=...&f=..." is the phone.
+const q = new URLSearchParams(location.hash.slice(1));
+const state = document.getElementById('state');
+const log = (text) => { document.getElementById('log').textContent += new Date().toLocaleTimeString() + '  ' + text + '\n'; };
+
+async function showQr(address) {
+  state.textContent = 'Scan this with each phone';
+  const { size, rows } = await (await fetch('/qr?data=' + encodeURIComponent(address))).json();
+  const canvas = document.getElementById('qr');
+  canvas.hidden = false;
+  canvas.width = canvas.height = size + 8;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, size + 8, size + 8);
+  ctx.fillStyle = '#000';
+  rows.forEach((row, y) => [...row].forEach((bit, x) => { if (bit === '1') ctx.fillRect(x + 4, y + 4, 1, 1); }));
+}
+
+async function connect() {
+  const addresses = q.get('a').split(',');
+  const port = q.get('p');
+  const bytes = atob(q.get('f').replaceAll('-', '+').replaceAll('_', '/'));
+  const fingerprint = [...bytes].map((c) => c.charCodeAt(0).toString(16).padStart(2, '0')).join(':').toUpperCase();
+  state.textContent = 'Trying ' + addresses.join(' and ') + '…';
+
+  const pc = new RTCPeerConnection();
+  const dc = pc.createDataChannel('game');
+  let sentAt = 0;
+  let answers = 0;
+  pc.onconnectionstatechange = () => log('Connection: ' + pc.connectionState);
+  dc.onclose = () => { state.textContent = 'Closed. Reload the page to try again.'; };
+  dc.onmessage = async (event) => {
+    const message = JSON.parse(event.data);
+    if (message.type === 'LINK_CLOSED') { log('The PC closed the link, code ' + message.code); return; }
+    if (message.type !== 'PONG') return;
+    answers++;
+    document.getElementById('stats').textContent = answers + ' answers from the relay, last took ' + (performance.now() - sentAt).toFixed(1) + ' ms';
+    if (answers !== 1) return;
+    const stats = [...(await pc.getStats()).values()];
+    const pair = stats.find((s) => s.type === 'candidate-pair' && s.state === 'succeeded');
+    const remote = pair && stats.find((s) => s.id === pair.remoteCandidateId);
+    state.textContent = 'Connected to the relay through ' + (remote ? remote.address : 'an unknown address');
+  };
+  dc.onopen = () => setInterval(() => {
+    if (dc.readyState !== 'open') return;
+    sentAt = performance.now();
+    dc.send('{"type":"PING"}');
+  }, 250);
+
+  await pc.setLocalDescription(await pc.createOffer());
+  // Our own password goes inside the PC's username, so the PC can read it from our first packet.
+  const id = 'dm2/' + pc.localDescription.sdp.match(/^a=ice-pwd:(\S+)/m)[1];
+  await pc.setRemoteDescription({
+    type: 'answer',
+    sdp: [
+      'v=0', 'o=- 0 0 IN IP4 0.0.0.0', 's=-', 't=0 0', 'a=group:BUNDLE 0', 'a=ice-lite',
+      'm=application ' + port + ' UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0', 'a=mid:0',
+      'a=ice-ufrag:' + id, 'a=ice-pwd:' + id,
+      'a=fingerprint:sha-256 ' + fingerprint, 'a=setup:passive', 'a=sctp-port:5000',
+      ...addresses.map((ip, i) => `a=candidate:${i + 1} 1 udp ${2130706431 - i} ${ip} ${port} typ host`),
+      'a=end-of-candidates', '',
+    ].join('\r\n'),
+  });
+  setTimeout(() => { if (answers === 0) state.textContent = 'No answer from the PC after 15 seconds'; }, 15000);
+}
+
+(q.get('tv') ? showQr(q.get('tv')) : connect()).catch((e) => { state.textContent = 'Error: ' + e.message; });
+</script>
+</body>
+</html>
