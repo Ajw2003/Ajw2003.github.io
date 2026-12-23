@@ -47,24 +47,34 @@ async function connect() {
   const dc = pc.createDataChannel('game');
   let sentAt = 0;
   let answers = 0;
+  let heardAt = performance.now();
   pc.onconnectionstatechange = () => log('Connection: ' + pc.connectionState);
-  dc.onclose = () => { state.textContent = 'Closed. Reload the page to try again.'; };
   dc.onmessage = async (event) => {
     const message = JSON.parse(event.data);
     if (message.type === 'LINK_CLOSED') { log('The PC closed the link, code ' + message.code); return; }
     if (message.type !== 'PONG') return;
     answers++;
+    heardAt = performance.now();
     document.getElementById('stats').textContent = answers + ' answers from the relay, last took ' + (performance.now() - sentAt).toFixed(1) + ' ms';
     if (answers !== 1) return;
     const stats = [...(await pc.getStats()).values()];
     const pair = stats.find((s) => s.type === 'candidate-pair' && s.state === 'succeeded');
     const remote = pair && stats.find((s) => s.id === pair.remoteCandidateId);
-    state.textContent = 'Connected to the relay through ' + (remote ? remote.address : 'an unknown address');
+    state.textContent = 'Connected to the relay through ' + ((remote && remote.address) || 'an address this browser hides');
   };
-  dc.onopen = () => setInterval(() => {
-    if (dc.readyState !== 'open') return;
-    sentAt = performance.now();
-    dc.send('{"type":"PING"}');
+  // The browser can say "connected" long after the PC restarted or the phone changed Wi-Fi, so only
+  // answers count. Closed channels end up here too.
+  const timer = setInterval(() => {
+    const open = dc.readyState === 'open';
+    if (performance.now() - heardAt > (open ? 6000 : 15000) || dc.readyState === 'closed') {
+      clearInterval(timer);
+      pc.close();
+      log('No answers. Trying again.');
+      setTimeout(() => connect().catch(showError), 1000);
+    } else if (open) {
+      sentAt = performance.now();
+      dc.send('{"type":"PING"}');
+    }
   }, 250);
 
   await pc.setLocalDescription(await pc.createOffer());
@@ -81,10 +91,10 @@ async function connect() {
       'a=end-of-candidates', '',
     ].join('\r\n'),
   });
-  setTimeout(() => { if (answers === 0) state.textContent = 'No answer from the PC after 15 seconds'; }, 15000);
 }
 
-(q.get('tv') ? showQr(q.get('tv')) : connect()).catch((e) => { state.textContent = 'Error: ' + e.message; });
+const showError = (e) => { state.textContent = 'Error: ' + e.message; };
+(q.get('tv') ? showQr(q.get('tv')) : connect()).catch(showError);
 </script>
 </body>
 </html>
