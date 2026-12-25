@@ -1,13 +1,140 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajw2003</title>
-<style>body { font: 18px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #10202b; color: #eef4f7; } a { color: #8cc8ff; }</style>
+<title>Eden Wilkins</title>
+<meta name="claude:search" content="Personal portfolio and resume site for a game maker, instructor and actor who builds with AI. Shows a game engine, a phone-controlled party game, apps and AI tools over a painted sunset lake, with links to the work, a resume and contact details.">
+<meta name="description" content="Eden Wilkins, Calgary. Games and tools built with AI, by an instructor and actor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--plum:#38204c;--deep:#24132f;--coral:#ff8a5c;--sand:#ffe9d2;--ink:#2a1a35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:24px}
+p{margin:.6em 0;max-width:64ch}img,video{display:block;width:100%;height:auto;border-radius:10px}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.band>*{max-width:1200px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--coral);color:var(--deep);font-weight:600;text-decoration:none}
+.btn.quiet{background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<h1>Ajw2003</h1>
-<p><a href="rockskipping/">Rock Skipping phone test page</a>. It is opened by scanning the QR code shown by the game on a PC; on its own it has nothing to connect to.</p>
+<style>
+header{min-height:min(88vh,820px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;color:#fff;padding:22px max(5vw,18px) clamp(32px,5vw,64px);background:linear-gradient(#24132fcc,#24132f33 38%,#24132fe0),url(media/hero.jpg) center/cover var(--plum)}
+header>*{width:100%;max-width:1200px;margin-inline:auto}
+nav{font-weight:600}nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:first-child{margin-right:auto;font:800 22px Gabarito,sans-serif}@media(max-width:520px){nav a:first-child{width:100%}}
+h1{font-size:clamp(30px,4.6vw,52px);max-width:25ch}header p{font-size:19px;max-width:52ch}
+</style>
+<header>
+<nav class="row"><a href="#">Eden Wilkins</a><a href="#work">Work</a><a href="#background">Background</a><a href="resume.html">Resume</a><a href="#contact">Contact</a></nav>
+<div>
+<h1>I build games and tools, create visual and performance art, and work effectively in teams or alone, with and without AI.</h1>
+<p>I'm in Calgary and looking for work in AI training, education and creative production, here or remote.</p>
+<div class="row"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="resume.html">Read my resume</a></div>
+</div>
+</header>
+<main>
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,52px);align-items:center;margin-top:44px}
+.feat.flip>:first-child{order:2}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,64px);margin-top:60px}
+@media(max-width:760px){.feat,.more{grid-template-columns:minmax(0,1fr)}.feat.flip>:first-child{order:0}}
+</style>
+<section class="band" id="work">
+<h2>Made with AI</h2>
+<div class="feat">
+<img src="media/terraforge.jpg" alt="TerraForge's character mode: a rigged figure waving, with its skeleton drawn over it" width="1280" height="720">
+<div><h3>TerraForge, a game engine</h3>
+<p>Make a world, rig and animate characters, set the rules, press Play, then build a game other people can run. Rules can be linked boxes or C# scripts, and guides inside the app teach each step.</p>
+<p>It runs on Windows, Mac and Linux. It's written in Rust, a language I direct AI to write.</p>
+<div class="row"><a href="https://github.com/Ajw2003/terraforge/releases">Download it</a><a href="https://github.com/Ajw2003/terraforge">Look at the code</a></div></div>
+</div>
+<div class="feat flip">
+<img src="media/plunderspell.jpg" alt="A hooded thief at a stone table reaching for a glowing gold clock, from Plunderspell's opening scene" width="1280" height="720" loading="lazy">
+<div><h3>Plunderspell, a co-op heist</h3>
+<p>Up to four wizards break into a castle and try to carry the treasure out before it wakes up. You cast spells by saying them out loud. A whisper is weak but quiet, a shout is strong but wakes the guards, and a mispronounced spell can backfire on you.</p>
+<p>It's my own game, made in Unity and still in development.</p></div>
+</div>
+<div class="feat">
+<video src="rock-skipping-game/media/throw-georgian-bay.mp4" poster="rock-skipping-game/media/throw-georgian-bay-poster.jpg" controls muted playsinline preload="none" aria-label="A stone skipping across Georgian Bay in Rock Skipping"></video>
+<div><h3>Rock Skipping, a party game</h3>
+<p>Up to eight people skip stones across six Canadian lakes by swinging their phones. There's no app to install and no internet needed. Players have tested it at real parties on iPhone and Android.</p>
+<p>The phone controls became DropMotion, a kit for adding them to other games.</p>
+<div class="row"><a href="https://ajw2003.github.io/rock-skipping-game/">See the game</a><a href="https://ajw2003.github.io/dropmotion-Site/">See DropMotion</a></div></div>
+</div>
+<div class="more">
+<div><h3>Focus Deck</h3><p>A task app that hands you one thing to do and hides the rest. It installs on a phone or computer and works offline.</p><a href="https://ajw2003.github.io/focus-deck-app/">Try Focus Deck</a></div>
+<div><h3>house-rules</h3><p>An add-on for Claude Code that makes an AI assistant follow your standards in every project. It asks before anything risky and flags work that was never tested.</p><a href="https://github.com/Ajw2003/AjsClaudeCodeTools">Read about house-rules</a></div>
+</div>
+</section>
+<style>
+#hand{background:#fff}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,3vw,40px);margin-top:34px}
+.six h3{margin-top:14px}.six img,.six video{aspect-ratio:1;object-fit:cover}
+#clips{border:0;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--plum);color:#fff;margin-top:12px}
+@media(max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.six{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hand">
+<h2>Made without AI</h2>
+<p>I made these on my own or with student teams, before AI was part of how I work. Here's what I did on each one.</p>
+<button class="btn" id="clips" type="button">Pause clips</button>
+<div class="six">
+<div><video src="media/golden-bay.mp4" poster="media/golden-bay.jpg" aria-label="A round of blackjack, won in a shower of falling cards" autoplay loop muted playsinline></video><h3>The Fall of Golden Bay</h3><p>A 2D horror mystery. I was the only programmer, and I wrote the dialogue system and a full blackjack game. I also helped design it.</p></div>
+<div><video src="media/maple-souls.mp4" poster="media/maple-souls.jpg" aria-label="A player fighting round stone creatures in a snowy forest" autoplay loop muted playsinline></video><h3>Maple Souls</h3><p>A Canadian souls-like in Unreal. I led the team, programmed the combat and built the snowy environments.</p></div>
+<div><video src="media/purrlibius.mp4" poster="media/purrlibius.jpg" aria-label="VR hands rewiring an arcade machine, then playing it" autoplay loop muted playsinline></video><h3>Purrlibius VR</h3><p>I programmed the arcade game for a two-day game jam, then ported the whole horror game to VR by myself.</p></div>
+<div><video src="media/silly-shootout.mp4" poster="media/silly-shootout.jpg" aria-label="A player firing spiked balls from a red launcher in a purple arena" autoplay loop muted playsinline></video><h3>Silly Shootout</h3><p>A multiplayer shooter with random weapons. I came up with it, led a team of five and programmed the networking.</p></div>
+<div><img src="media/calgary-tower.jpg" alt="A 3D model of the Calgary Tower against mountains at sunset" loading="lazy"><h3>Environment art</h3><p>Forests, bogs, craters and a Calgary Tower I modelled myself.</p><a href="https://sites.google.com/view/ajw2003s-portfolio/enviornment-art-and-tech-art">See more scenes</a></div>
+<div><video src="media/car-game.mp4" poster="media/car-game.jpg" aria-label="A red car drifting between lanes, seen from above" autoplay loop muted playsinline></video><h3>One-button car game</h3><p>An endless driver where the space bar does all the steering. I programmed it in a week.</p></div>
+</div>
+</section>
+<style>
+#ai{background:var(--plum);color:#fff}
+#ai dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:34px}
+dt{font:700 22px/1.15 Gabarito,sans-serif;color:var(--coral)}dd{margin:8px 0 0}
+@media(max-width:760px){#ai dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ai">
+<h2>How I work with AI</h2>
+<p>I've been scripting since 2016, when I started running modded Minecraft servers. I learned to write code, debug it and build creative projects long before AI tools could do it for me, and I still can. I've programmed combat, enemies, dialogue and multiplayer by hand in Unity and Unreal, and taught students to write C#.</p><p>AI writes much of my code now. I decide what gets made, how it should feel and whether it's good enough, and I can read the code and fix it when it's wrong.</p>
+<dl>
+<div><dt>I set the direction</dt><dd>I start with the idea, the audience and written plans, then break the work into pieces an AI can do well.</dd></div>
+<div><dt>I check the result</dt><dd>I use automated tests, try things on real devices and keep notes on what hasn't been checked yet.</dd></div>
+<div><dt>I improve the process</dt><dd>When the AI keeps getting something wrong, I build a rule or tool so it stops happening.</dd></div>
+</dl>
+</section>
+<style>
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:34px}
+@media(max-width:760px){.bg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="background">
+<h2>Classroom, stage and studio</h2>
+<div class="bg">
+<div><h3>Teaching</h3><p>I was a lab instructor in Bow Valley College's game development program from March 2025 to December 2026. I taught students to write C#, fix bugs, design features and make their games fun to play.</p><p>The hardest part was helping them cut work that wasn't good enough or didn't fit, and still be proud of what they'd made.</p><p>I've also written an outline and lesson plans for a digital technology foundations course.</p></div>
+<div><h3>Acting</h3><p>I've acted on stage and in film, and specialized in stage combat. I've been an actor with Faces of Wendy in Calgary since 2019, and I do voice work.</p></div>
+<div><h3>Art and media</h3><p>I make environments, textures and 3D models, and I've shot, edited and produced video. My tools include Blender, Substance Painter, Photoshop, Premiere Pro, Unity and Unreal.</p></div>
+</div>
+</section>
+</main>
+<style>
+footer{background:var(--deep);color:#fff}footer a{display:inline-flex;align-items:center;min-height:44px}footer a.btn{color:var(--deep)}
+</style>
+<footer class="band" id="contact">
+<h2>Let's talk</h2>
+<p>I'm open to full-time, part-time and contract work in Calgary or remote.</p>
+<div class="row"><a class="btn" href="mailto:Aydenjwilkins@gmail.com">Aydenjwilkins@gmail.com</a><a href="https://www.linkedin.com/in/ayden-wilkins">LinkedIn</a><a href="https://github.com/Ajw2003">GitHub</a><a href="resume.html">Resume</a></div>
+</footer>
+<script>
+{
+const b=document.getElementById('clips'),v=[...document.querySelectorAll('.six video')];
+let on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const set=()=>{b.textContent=on?'Pause clips':'Play clips';v.forEach(x=>{x.autoplay=on;on?x.play().catch(()=>{}):x.pause()})};
+b.onclick=()=>{on=!on;set()};set();
+}
+</script>
 </body>
 </html>
